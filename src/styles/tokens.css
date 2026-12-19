@@ -1,0 +1,77 @@
+/*
+ * Design tokens: every colour in the app, once for each theme.
+ *
+ * Components use the semantic names Tailwind generates from the @theme block
+ * below (bg-surface, text-muted, text-up…) and never a raw colour, so a theme
+ * is just a different set of values here. A new colour is a new token with a
+ * light and a dark value, and a line in @theme.
+ *
+ * Values are hex (#rrggbb, or #rrggbbaa for a translucent one): the chart reads
+ * them at runtime with getComputedStyle and derives its fills from them.
+ */
+
+:root {
+  color-scheme: light;
+  --canvas: #f4f5f7;
+  --surface: #ffffff;
+  --raised: #eef0f4;
+  --line: #e2e5ea;
+  --fg: #0f1319;
+  --muted: #566070;
+  --subtle: #6f7887;
+  --accent: #2f5fe0;
+  /* Text and marks drawn on top of the accent colour, like the logo's line. */
+  --on-accent: #ffffff;
+  --up: #087f45;
+  --up-soft: #087f451f;
+  --down: #d02b3a;
+  --down-soft: #d02b3a1f;
+  --star: #c98a00;
+  --warn: #a86400;
+  --shadow: #0f131926;
+  --scrollbar: #c9ced6;
+  --scrollbar-hover: #a3abb7;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0a0d12;
+  --surface: #11151c;
+  --raised: #1a202a;
+  --line: #232a35;
+  --fg: #e9edf2;
+  --muted: #9aa5b4;
+  --subtle: #7b8595;
+  --accent: #6c9bff;
+  --on-accent: #ffffff;
+  --up: #2ed47f;
+  --up-soft: #2ed47f24;
+  --down: #ff6170;
+  --down-soft: #ff617024;
+  --star: #f6bd41;
+  --warn: #f0a63a;
+  --shadow: #00000099;
+  --scrollbar: #2e3643;
+  --scrollbar-hover: #465163;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-up: var(--up);
+  --color-up-soft: var(--up-soft);
+  --color-down: var(--down);
+  --color-down-soft: var(--down-soft);
+  --color-star: var(--star);
+  --color-warn: var(--warn);
+  --color-shadow: var(--shadow);
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}

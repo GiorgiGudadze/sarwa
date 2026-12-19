@@ -1,0 +1,262 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "oxc", "typescript", "jsx-a11y"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/no-noninteractive-tabindex": [
+      "error",
+      {
+        "roles": ["tabpanel", "separator"]
+      }
+    ],
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "react/react-in-jsx-scope": "off",
+    "typescript/no-explicit-any": "error",
+    "no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["**/server/**"],
+            "message": "The web app must not import server code. Share types through contract/."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/app/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/server/**"],
+                "message": "The web app must not import server code. Share types through contract/."
+              },
+              {
+                "group": ["../**"],
+                "message": "Import another folder through the @/ alias; ./ is for files in the same folder."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/pages/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/server/**"],
+                "message": "The web app must not import server code. Share types through contract/."
+              },
+              {
+                "group": ["../**"],
+                "message": "Import another folder through the @/ alias; ./ is for files in the same folder."
+              },
+              {
+                "group": ["@/app/**"],
+                "message": "Imports point one way: app > pages > components > hooks > stores > api > lib. pages/ may not import from app/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/server/**"],
+                "message": "The web app must not import server code. Share types through contract/."
+              },
+              {
+                "group": ["../**"],
+                "message": "Import another folder through the @/ alias; ./ is for files in the same folder."
+              },
+              {
+                "group": ["@/app/**", "@/pages/**"],
+                "message": "Imports point one way: app > pages > components > hooks > stores > api > lib. components/ may not import from app/ or pages/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/server/**"],
+                "message": "The web app must not import server code. Share types through contract/."
+              },
+              {
+                "group": ["../**"],
+                "message": "Import another folder through the @/ alias; ./ is for files in the same folder."
+              },
+              {
+                "group": [
+                  "@/app/**",
+                  "@/pages/**",
+                  "@/components/*",
+                  "!@/components/ui",
+                  "@/hooks/**",
+                  "@/stores/**",
+                  "@/api/**"
+                ],
+                "message": "components/ui/ is the design system: it knows nothing about stocks. It may import only from lib/ and from itself."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/hooks/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/server/**"],
+                "message": "The web app must not import server code. Share types through contract/."
+              },
+              {
+                "group": ["../**"],
+                "message": "Import another folder through the @/ alias; ./ is for files in the same folder."
+              },
+              {
+                "group": ["@/app/**", "@/pages/**", "@/components/**"],
+                "message": "Imports point one way: app > pages > components > hooks > stores > api > lib. hooks/ may not import anything that renders."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/stores/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/server/**"],
+                "message": "The web app must not import server code. Share types through contract/."
+              },
+              {
+                "group": ["../**"],
+                "message": "Import another folder through the @/ alias; ./ is for files in the same folder."
+              },
+              {
+                "group": ["@/app/**", "@/pages/**", "@/components/**", "@/hooks/**"],
+                "message": "Imports point one way: app > pages > components > hooks > stores > api > lib. stores/ may import only from api/ and lib/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/api/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/server/**"],
+                "message": "The web app must not import server code. Share types through contract/."
+              },
+              {
+                "group": ["../**"],
+                "message": "Import another folder through the @/ alias; ./ is for files in the same folder."
+              },
+              {
+                "group": ["@/app/**", "@/pages/**", "@/components/**", "@/hooks/**", "@/stores/**"],
+                "message": "Imports point one way: app > pages > components > hooks > stores > api > lib. api/ may import only from lib/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/lib/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/server/**"],
+                "message": "The web app must not import server code. Share types through contract/."
+              },
+              {
+                "group": ["../**"],
+                "message": "Import another folder through the @/ alias; ./ is for files in the same folder."
+              },
+              {
+                "group": [
+                  "@/app/**",
+                  "@/pages/**",
+                  "@/components/**",
+                  "@/hooks/**",
+                  "@/stores/**",
+                  "@/api/**"
+                ],
+                "message": "lib/ is pure helpers at the bottom of the app: it imports only from itself and the contract."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "src/test/**", "e2e/**"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": ["server/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ],
+  "ignorePatterns": ["dist", "test-results", "playwright-report"]
+}
